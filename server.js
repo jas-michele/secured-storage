@@ -20,3 +20,7 @@ app.use(routes);
 db.once('open', () => {
   app.listen(PORT, () => console.log(`🌍 Now listening on localhost:${PORT}`));
 });
+
+app.listen(PORT, () => {
+    console.log(`Running on localhost: ${PORT}`)
+})
