@@ -40,7 +40,22 @@ router.put('/:id', async (req, res) => {
     if (!note) {
       return res.status(404).json({ message: 'No note found with this id!' });
     }
-    res.json(note);
+
+    if (note.user.toString() !== req.user._id) {
+        return res.status(403).json({
+               message: 'User is not authorized to update this note.'
+        })
+    } 
+
+    const updateNote = await Note.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        { new: true},
+        
+    );
+
+    res.json(updateNote)
+
   } catch (err) {
     res.status(500).json(err);
   }
